@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formation — Portfolio AL HARIANI</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .bandeau-page {
+            background: var(--var-couleur-principale);
+            color     : var(--var-couleur-blanc);
+            text-align: center;
+            padding   : 50px 20px;
+        }
+        .bandeau-page h1 { font-size: 2rem; }
+
+        .section-formation { padding: 50px 20px; }
+        .section-certifs {
+            background: var(--var-couleur-blanc);
+            padding   : 50px 20px;
+        }
+
+        /* Grille 2 colonnes pour les diplômes */
+        .grille-diplomes {
+            display              : grid;
+            grid-template-columns: 1fr 1fr;
+            gap                  : 25px;
+            margin-top           : 40px;
+        }
+
+        .carte-diplome {
+            border-left : 4px solid var(--var-couleur-principale);
+            padding-left: 20px;
+        }
+
+        .diplome-annee {
+            font-size  : 0.82rem;
+            font-weight: 700;
+            color      : var(--var-couleur-principale);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .carte-diplome h3 {
+            font-size    : 1rem;
+            margin-bottom: 4px;
+        }
+
+        .diplome-ecole {
+            font-size    : 0.88rem;
+            color        : var(--var-couleur-texte-gris);
+            margin-bottom: 10px;
+        }
+
+        .carte-diplome p {
+            font-size: 0.85rem;
+            color    : var(--var-couleur-texte-gris);
+        }
+
+        /* Grille des certifications */
+        .grille-certifs {
+            display              : grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap                  : 15px;
+            margin-top           : 40px;
+        }
+
+        .carte-certif {
+            display    : flex;
+            align-items: center;
+            gap        : 12px;
+            padding    : 15px;
+        }
+
+        .certif-icone {
+            font-size : 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .certif-info h4 {
+            font-size    : 0.88rem;
+            margin-bottom: 2px;
+        }
+
+        .certif-info span {
+            font-size: 0.78rem;
+            color    : var(--var-couleur-texte-gris);
+        }
+
+        @media (max-width: 700px) {
+            .grille-diplomes,
+            .grille-certifs {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="conteneur nav-contenu">
+            <a href="../index.html" class="nav-logo">AL HARIANI</a>
+            <nav>
+                <ul class="nav-liens">
+                    <li><a href="../index.html">Accueil</a></li>
+                    <li><a href="apropos.html">À Propos</a></li>
+                    <li><a href="projets.html">Projets</a></li>
+                    <li><a href="experience.html">Expérience</a></li>
+                    <li><a href="formation.html">Formation</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="nav-burger">&#9776;</button>
+        </div>
+    </header>
+
+    <main>
+
+        <div class="bandeau-page">
+            <h1>Ma Formation</h1>
+        </div>
+
+        <!-- Diplômes -->
+        <section class="section-formation">
+            <div class="conteneur">
+
+                <h2 class="titre-section">Diplômes</h2>
+                <p class="sous-titre-section">Mon parcours académique</p>
+
+                <div class="grille-diplomes">
+
+                    <div class="carte-diplome">
+                        <div class="diplome-annee">2025 – 2027 (en cours)</div>
+                        <h3>Master informatique Biomédicale</h3>
+                        <p class="diplome-ecole">📍 Université Sorbonne Paris Nord, Paris</p>
+                        <p>
+                            Formation aux analyse des données, aux statistiques, aux bioinformatique
+                             et à la gestion de données médicales.
+                        </p>
+                        <div style="margin-top:10px;">
+                            <span class="badge">Bac+5</span>
+                            <span class="badge">En cours</span>
+                        </div>
+                    </div>
+
+                    <div class="carte-diplome">
+                        <div class="diplome-annee">2023 – 2025</div>
+                        <h3>Licence en biologie santé</h3>
+                        <p class="diplome-ecole">📍 Univérsité Paris Est Creteil, Paris</p>
+                        <p>
+                            Solide formation en sciences du vivant et physiopathologie, m'apportant l'expertise métier indispensable pour comprendre et analyser les données médicales.
+                        </p>
+                        <div style="margin-top:10px;">
+                            <span class="badge">Bac+3</span>
+                            <span class="badge">Mention Bien</span>
+                        </div>
+                    </div>
+
+                    <div class="carte-diplome">
+                        <div class="diplome-annee">2020 – 2023</div>
+                        <h3>Licence Techniques de Santé — Laboratoire Médical
+</h3>
+                        <p class="diplome-ecole">📍 ISPITS Oujda, Maroc</p>
+                        <p>
+                            Expertise technique en diagnostic biologique offrant une compréhension de terrain sur la façon dont les données médicales sont générées et analysées.
+                        </p>
+                        <div style="margin-top:10px;">
+                            <span class="badge">Bac</span>
+                            <span class="badge">Mention Bien</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section class="section-certifs">
+            <div class="conteneur">
+
+                <h2 class="titre-section">Certifications</h2>
+                <p class="sous-titre-section">Formations en ligne et certifications complémentaires</p>
+
+                <div class="grille-certifs">
+
+                    <div class="carte carte-certif">
+                        <span class="certif-icone">🌐</span>
+                        <div class="certif-info">
+                            <h4>Statistique avec R</h4>
+                            <span> France Université Numérique· 2025</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+                    
+
+    </main>
+
+    <footer>
+        <div class="conteneur">
+            <div class="footer-liens">
+                <a href="#">LinkedIn</a>
+                <a href="#">GitHub</a>
+                <a href="contact.html">Email</a>
+            </div>
+            <p>&copy; 2025 AL HARIANI — Portfolio étudiant</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

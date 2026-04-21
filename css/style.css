@@ -1,0 +1,365 @@
+/* ================================================
+   FICHIER : style.css
+   RÔLE    : Styles communs à toutes les pages
+             (header, footer, boutons, mise en page)
+   ================================================ */
+
+
+/* ------------------------------------------------
+   1. VARIABLES CSS
+   On définit ici les couleurs et polices qu'on va
+   réutiliser partout. Pour changer une couleur,
+   on n'a qu'un seul endroit à modifier.
+   Convention du projet : toutes les variables
+   commencent par --var-
+   ------------------------------------------------ */
+:root {
+    --var-couleur-principale  : #2563eb;   /* Bleu principal */
+    --var-couleur-secondaire  : #1e40af;   /* Bleu foncé (survol) */
+    --var-couleur-fond        : #f8fafc;   /* Fond gris très clair */
+    --var-couleur-blanc       : #ffffff;
+    --var-couleur-texte       : #1e293b;   /* Texte sombre */
+    --var-couleur-texte-gris  : #64748b;   /* Texte gris (secondaire) */
+    --var-couleur-bordure     : #e2e8f0;   /* Bordures grises */
+    --var-couleur-succes      : #16a34a;   /* Vert (messages OK) */
+    --var-couleur-erreur      : #dc2626;   /* Rouge (erreurs) */
+
+    --var-police              : 'Segoe UI', Arial, sans-serif;
+    --var-rayon-bord          : 8px;       /* Arrondi des coins */
+}
+
+
+/* ------------------------------------------------
+   2. RESET DE BASE
+   On supprime les marges et paddings par défaut
+   que chaque navigateur ajoute différemment,
+   pour partir d'une base identique partout.
+   ------------------------------------------------ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* La largeur inclut padding et bordure */
+}
+
+body {
+    font-family : var(--var-police);
+    background  : var(--var-couleur-fond);
+    color       : var(--var-couleur-texte);
+    line-height : 1.6; /* Interligne confortable pour la lecture */
+}
+
+/* Les images ne débordent jamais de leur conteneur */
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* On retire le soulignement des liens par défaut */
+a {
+    color          : var(--var-couleur-principale);
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+
+/* ------------------------------------------------
+   3. CONTENEUR CENTRÉ
+   Classe réutilisable pour centrer le contenu
+   et limiter sa largeur sur grand écran.
+   ------------------------------------------------ */
+.conteneur {
+    max-width: 1000px;
+    margin   : 0 auto;      /* Auto à gauche et droite = centré */
+    padding  : 0 20px;      /* Marge sur mobile */
+}
+
+
+/* ------------------------------------------------
+   4. HEADER (en-tête)
+   Barre de navigation fixe en haut de la page.
+   ------------------------------------------------ */
+header {
+    background    : var(--var-couleur-principale);
+    padding       : 15px 0;
+    /* "sticky" = reste visible même quand on défile */
+    position      : sticky;
+    top           : 0;
+    z-index       : 100;    /* Reste au-dessus des autres éléments */
+}
+
+/* Flex = disposition côte à côte logo + navigation */
+.nav-contenu {
+    display        : flex;
+    justify-content: space-between; /* Logo à gauche, liens à droite */
+    align-items    : center;
+}
+
+/* Logo (nom dans le header) */
+.nav-logo {
+    color      : var(--var-couleur-blanc);
+    font-size  : 1.3rem;
+    font-weight: bold;
+}
+.nav-logo:hover {
+    text-decoration: none;
+    opacity: 0.85;
+}
+
+/* Liste des liens de navigation */
+.nav-liens {
+    list-style: none;   /* Supprime les puces de la liste */
+    display   : flex;
+    gap       : 25px;   /* Espace entre chaque lien */
+}
+
+.nav-liens a {
+    color      : var(--var-couleur-blanc);
+    font-size  : 0.95rem;
+    font-weight: 500;
+}
+.nav-liens a:hover {
+    text-decoration: underline;
+}
+/* Lien de la page actuelle : souligné pour montrer où on est */
+.nav-liens a.actif {
+    text-decoration: underline;
+    font-weight    : bold;
+}
+
+/* Bouton hamburger (mobile) - caché sur ordinateur */
+.nav-burger {
+    display   : none;
+    background: none;
+    border    : 2px solid var(--var-couleur-blanc);
+    color     : var(--var-couleur-blanc);
+    padding   : 5px 10px;
+    cursor    : pointer;
+    font-size : 1.2rem;
+    border-radius: var(--var-rayon-bord);
+}
+
+
+/* ------------------------------------------------
+   5. FOOTER (pied de page)
+   ------------------------------------------------ */
+footer {
+    background : var(--var-couleur-texte);
+    color      : var(--var-couleur-blanc);
+    text-align : center;
+    padding    : 30px 20px;
+    margin-top : 60px;
+}
+
+footer p {
+    font-size: 0.9rem;
+    opacity  : 0.8;
+    margin   : 5px 0;
+}
+
+/* Liens réseaux sociaux dans le footer */
+.footer-liens {
+    display        : flex;
+    justify-content: center;
+    gap            : 20px;
+    margin-bottom  : 15px;
+}
+
+.footer-liens a {
+    color      : var(--var-couleur-blanc);
+    font-size  : 0.9rem;
+}
+.footer-liens a:hover {
+    opacity: 0.7;
+}
+
+
+/* ------------------------------------------------
+   6. BOUTONS
+   On a deux styles : principal (bleu) et secondaire
+   ------------------------------------------------ */
+.bouton {
+    display      : inline-block;
+    padding      : 10px 24px;
+    border-radius: var(--var-rayon-bord);
+    font-size    : 0.95rem;
+    font-weight  : 600;
+    cursor       : pointer;
+    border       : none;
+    transition   : background 0.2s; /* Animation douce au survol */
+}
+
+.bouton-principal {
+    background: var(--var-couleur-principale);
+    color     : var(--var-couleur-blanc);
+}
+.bouton-principal:hover {
+    background     : var(--var-couleur-secondaire);
+    text-decoration: none;
+    color          : var(--var-couleur-blanc);
+}
+
+.bouton-secondaire {
+    background: var(--var-couleur-blanc);
+    color     : var(--var-couleur-principale);
+    border    : 2px solid var(--var-couleur-principale);
+}
+.bouton-secondaire:hover {
+    background     : var(--var-couleur-principale);
+    color          : var(--var-couleur-blanc);
+    text-decoration: none;
+}
+
+
+/* ------------------------------------------------
+   7. TITRE DE SECTION
+   Style réutilisable pour les titres h2 de chaque
+   section du site.
+   ------------------------------------------------ */
+.titre-section {
+    font-size    : 1.8rem;
+    color        : var(--var-couleur-principale);
+    text-align   : center;
+    margin-bottom: 10px;
+}
+
+.sous-titre-section {
+    text-align   : center;
+    color        : var(--var-couleur-texte-gris);
+    margin-bottom: 40px;
+    font-size    : 1rem;
+}
+
+/* Ligne décorative sous le titre */
+.titre-section::after {
+    content     : '';
+    display     : block;
+    width       : 50px;
+    height      : 3px;
+    background  : var(--var-couleur-principale);
+    margin      : 8px auto 0;
+    border-radius: 2px;
+}
+
+
+/* ------------------------------------------------
+   8. CARTES (cards)
+   Boîtes blanches avec ombre utilisées partout
+   ------------------------------------------------ */
+.carte {
+    background   : var(--var-couleur-blanc);
+    border       : 1px solid var(--var-couleur-bordure);
+    border-radius: var(--var-rayon-bord);
+    padding      : 25px;
+    /* Ombre légère pour donner de la profondeur */
+    box-shadow   : 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+
+/* ------------------------------------------------
+   9. FORMULAIRES
+   Styles communs pour les champs de saisie
+   ------------------------------------------------ */
+.groupe-champ {
+    margin-bottom: 18px;
+}
+
+.groupe-champ label {
+    display      : block;
+    font-weight  : 600;
+    margin-bottom: 6px;
+    font-size    : 0.9rem;
+}
+
+.groupe-champ input,
+.groupe-champ textarea,
+.groupe-champ select {
+    width        : 100%;
+    padding      : 10px 14px;
+    border       : 1px solid var(--var-couleur-bordure);
+    border-radius: var(--var-rayon-bord);
+    font-size    : 0.95rem;
+    font-family  : var(--var-police);
+    background   : var(--var-couleur-blanc);
+    /* outline = contour bleu quand on clique sur le champ */
+    outline      : none;
+}
+
+.groupe-champ input:focus,
+.groupe-champ textarea:focus,
+.groupe-champ select:focus {
+    border-color: var(--var-couleur-principale);
+    /* Ombre bleue discrète autour du champ actif */
+    box-shadow  : 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.groupe-champ textarea {
+    resize    : vertical; /* L'utilisateur peut redimensionner en hauteur */
+    min-height: 120px;
+}
+
+/* Message d'erreur sous un champ */
+.msg-erreur {
+    color    : var(--var-couleur-erreur);
+    font-size: 0.82rem;
+    margin-top: 4px;
+    display  : none; /* Caché par défaut, affiché par JavaScript */
+}
+
+
+/* ------------------------------------------------
+   10. BADGES / ÉTIQUETTES
+   Petites pastilles colorées pour les technologies,
+   compétences, etc.
+   ------------------------------------------------ */
+.badge {
+    display      : inline-block;
+    padding      : 3px 12px;
+    border-radius: 20px;
+    font-size    : 0.8rem;
+    font-weight  : 600;
+    background   : #dbeafe;     /* Bleu très clair */
+    color        : #1d4ed8;     /* Bleu foncé */
+    margin       : 3px;
+}
+
+
+/* ------------------------------------------------
+   11. RESPONSIVE (adaptation mobile)
+   Les règles ici s'appliquent seulement quand
+   la largeur d'écran est inférieure à 700px.
+   ------------------------------------------------ */
+@media (max-width: 700px) {
+
+    /* Sur mobile, les liens du menu passent en colonne
+       et sont cachés jusqu'à ce qu'on clique sur le burger */
+    .nav-liens {
+        display       : none;
+        flex-direction: column;
+        gap           : 12px;
+        position      : absolute;
+        top           : 60px;
+        left          : 0;
+        width         : 100%;
+        background    : var(--var-couleur-principale);
+        padding       : 20px;
+        z-index       : 99;
+    }
+
+    /* Quand le JavaScript ajoute la classe "ouvert",
+       le menu s'affiche */
+    .nav-liens.ouvert {
+        display: flex;
+    }
+
+    /* On affiche le bouton hamburger */
+    .nav-burger {
+        display: block;
+    }
+
+    /* Le titre de section devient plus petit */
+    .titre-section {
+        font-size: 1.4rem;
+    }
+}

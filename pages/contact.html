@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Portfolio AL HARIANI</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .bandeau-page {
+            background: var(--var-couleur-principale);
+            color     : var(--var-couleur-blanc);
+            text-align: center;
+            padding   : 50px 20px;
+        }
+        .bandeau-page h1 { font-size: 2rem; }
+
+        .section-contact {
+            padding: 50px 20px;
+        }
+
+        /* Layout : formulaire à gauche, infos à droite */
+        .contact-flex {
+            display: flex;
+            gap    : 40px;
+        }
+
+        .contact-formulaire {
+            flex: 1;
+        }
+
+        .contact-infos {
+            width      : 280px;
+            flex-shrink: 0;
+        }
+
+        /* Message de succès après envoi */
+        .msg-succes-contact {
+            background   : #f0fdf4;
+            color        : var(--var-couleur-succes);
+            border       : 1px solid #bbf7d0;
+            border-radius: var(--var-rayon-bord);
+            padding      : 15px;
+            margin-top   : 15px;
+            display      : none; /* Affiché par JavaScript */
+        }
+
+        /* Bloc info de contact */
+        .info-contact-bloc {
+            display      : flex;
+            align-items  : center;
+            gap          : 12px;
+            margin-bottom: 20px;
+        }
+
+        .info-icone {
+            width          : 42px;
+            height         : 42px;
+            border-radius  : 50%;
+            background     : #eff6ff;
+            display        : flex;
+            align-items    : center;
+            justify-content: center;
+            font-size      : 1.1rem;
+            flex-shrink    : 0;
+        }
+
+        .info-texte h4 {
+            font-size    : 0.82rem;
+            color        : var(--var-couleur-texte-gris);
+            margin-bottom: 2px;
+            font-weight  : 600;
+        }
+
+        .info-texte p {
+            font-size: 0.9rem;
+            margin   : 0;
+        }
+
+        /* Liens réseaux sociaux */
+        .reseaux-sociaux {
+            margin-top: 30px;
+        }
+
+        .reseaux-sociaux h3 {
+            font-size    : 1rem;
+            margin-bottom: 12px;
+            color        : var(--var-couleur-principale);
+        }
+
+        .lien-reseau {
+            display      : flex;
+            align-items  : center;
+            gap          : 10px;
+            padding      : 10px 15px;
+            border       : 1px solid var(--var-couleur-bordure);
+            border-radius: var(--var-rayon-bord);
+            margin-bottom: 8px;
+            font-size    : 0.9rem;
+            transition   : background 0.2s;
+        }
+
+        .lien-reseau:hover {
+            background     : #eff6ff;
+            text-decoration: none;
+        }
+
+        @media (max-width: 700px) {
+            .contact-flex {
+                flex-direction: column;
+            }
+            .contact-infos {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="conteneur nav-contenu">
+            <a href="../index.html" class="nav-logo">AL HARIANI</a>
+            <nav>
+                <ul class="nav-liens">
+                    <li><a href="../index.html">Accueil</a></li>
+                    <li><a href="apropos.html">À Propos</a></li>
+                    <li><a href="projets.html">Projets</a></li>
+                    <li><a href="experience.html">Expérience</a></li>
+                    <li><a href="formation.html">Formation</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="nav-burger">&#9776;</button>
+        </div>
+    </header>
+
+    <main>
+
+        <div class="bandeau-page">
+            <h1>Me Contacter</h1>
+        </div>
+
+        <section class="section-contact">
+            <div class="conteneur">
+
+                <h2 class="titre-section">Envoyez-moi un message</h2>
+                <p class="sous-titre-section">
+                    Pour une opportunité de stage, une collaboration ou une question
+                </p>
+
+                <div class="contact-flex">
+
+                    <!-- Formulaire de contact -->
+                    <div class="contact-formulaire">
+
+                        <!--
+                            FORMULAIRE HTML
+                            id="formulaire-contact" => référencé dans main.js
+                            pour la validation JavaScript
+                        -->
+                        <form id="formulaire-contact" class="carte">
+
+                            <div class="groupe-champ">
+                                <label for="champ-nom">Votre nom *</label>
+                                <input type="text"
+                                       id="champ-nom"
+                                       name="nom"
+                                       placeholder="Prénom Nom">
+                                <!-- Message d'erreur (affiché par JS si besoin) -->
+                                <span class="msg-erreur" id="erreur-nom"></span>
+                            </div>
+
+                            <div class="groupe-champ">
+                                <label for="champ-email">Votre email *</label>
+                                <input type="email"
+                                       id="champ-email"
+                                       name="email"
+                                       placeholder="alharianimohamed@gmail.com">
+                                <span class="msg-erreur" id="erreur-email"></span>
+                            </div>
+
+                            <div class="groupe-champ">
+                                <label for="champ-sujet">Objet</label>
+                                <select id="champ-sujet" name="sujet">
+                                    <option value="">-- Choisir un objet --</option>
+                                    <option value="stage">Proposition de stage</option>
+                                    <option value="alternance">Alternance</option>
+                                    <option value="projet">Collaboration sur un projet</option>
+                                    <option value="autre">Autre</option>
+                                </select>
+                            </div>
+
+                            <div class="groupe-champ">
+                                <label for="champ-message">Votre message *</label>
+                                <textarea id="champ-message"
+                                          name="message"
+                                          placeholder="Bonjour, je vous contacte pour...">
+                                </textarea>
+                                <span class="msg-erreur" id="erreur-message"></span>
+                            </div>
+
+                            <button type="submit" class="bouton bouton-principal">
+                                Envoyer le message
+                            </button>
+
+                        </form>
+
+                        <!-- Message affiché après envoi réussi -->
+                        <div class="msg-succes-contact" id="msg-succes">
+                            ✅ Merci ! Votre message a bien été envoyé.
+                            Je vous répondrai dans les plus brefs délais.
+                        </div>
+
+                    </div>
+
+                    <!-- Informations de contact -->
+                    <div class="contact-infos">
+
+                        <div class="carte">
+
+                            <div class="info-contact-bloc">
+                                <div class="info-icone">📧</div>
+                                <div class="info-texte">
+                                    <h4>Email</h4>
+                                    <p>alharianimohamed@gmail.com</p>
+                                </div>
+                            </div>
+
+                            <div class="info-contact-bloc">
+                                <div class="info-icone">📍</div>
+                                <div class="info-texte">
+                                    <h4>Localisation</h4>
+                                    <p>Paris, France</p>
+                                </div>
+                            </div>
+
+                            <div class="info-contact-bloc">
+                                <div class="info-icone">⏱️</div>
+                                <div class="info-texte">
+                                    <h4>Délai de réponse</h4>
+                                    <p>Sous 24 à 48 heures</p>
+                                </div>
+                            </div>
+
+                            <!-- Réseaux sociaux -->
+                            <div class="reseaux-sociaux">
+                                <h3>Retrouvez-moi sur</h3>
+                                <a href="#" class="lien-reseau">
+                                    💼 LinkedIn
+                                </a>
+                                <a href="#" class="lien-reseau">
+                                    🐙 GitHub
+                                </a>
+                                <a href="#" class="lien-reseau">
+                                    🐦 Twitter / X
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="conteneur">
+            <div class="footer-liens">
+                <a href="#">LinkedIn</a>
+                <a href="#">GitHub</a>
+                <a href="contact.html">Email</a>
+            </div>
+            <p>&copy; 2025 AL HARIANI — Portfolio étudiant</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

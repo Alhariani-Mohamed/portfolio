@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projets — Portfolio AL HARIANI</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .bandeau-page {
+            background: var(--var-couleur-principale);
+            color     : var(--var-couleur-blanc);
+            text-align: center;
+            padding   : 50px 20px;
+        }
+        .bandeau-page h1 { font-size: 2rem; }
+
+        .section-projets {
+            padding: 50px 20px;
+        }
+
+        /* Grille de 2 colonnes pour les projets */
+        .grille-projets {
+            display              : grid;
+            grid-template-columns: 1fr 1fr;
+            gap                  : 30px;
+            margin-top           : 40px;
+        }
+
+        /* Carte projet */
+        .carte-projet {
+            background   : var(--var-couleur-blanc);
+            border       : 1px solid var(--var-couleur-bordure);
+            border-radius: var(--var-rayon-bord);
+            overflow     : hidden; /* Les images ne dépassent pas */
+            box-shadow   : 0 2px 8px rgba(0,0,0,0.07);
+        }
+
+        /* Image / bannière colorée du projet */
+        .projet-image {
+            height         : 150px;
+            background     : var(--var-couleur-principale);
+            display        : flex;
+            align-items    : center;
+            justify-content: center;
+            font-size      : 3.5rem;
+        }
+
+        .projet-corps {
+            padding: 20px;
+        }
+
+        .projet-corps h3 {
+            font-size    : 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .projet-corps p {
+            font-size    : 0.9rem;
+            color        : var(--var-couleur-texte-gris);
+            margin-bottom: 15px;
+        }
+
+        .projet-tags {
+            margin-bottom: 15px;
+        }
+
+        .projet-lien {
+            display  : inline-block;
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* Badge spécial pour le projet santé */
+        .badge-sante {
+            background: #dcfce7;
+            color     : #166534;
+        }
+
+        @media (max-width: 700px) {
+            .grille-projets {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="conteneur nav-contenu">
+            <a href="../index.html" class="nav-logo">AL HARIANI</a>
+            <nav>
+                <ul class="nav-liens">
+                    <li><a href="../index.html">Accueil</a></li>
+                    <li><a href="apropos.html">À Propos</a></li>
+                    <li><a href="projets.html">Projets</a></li>
+                    <li><a href="experience.html">Expérience</a></li>
+                    <li><a href="formation.html">Formation</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="nav-burger">&#9776;</button>
+        </div>
+    </header>
+
+    <main>
+
+        <div class="bandeau-page">
+            <h1>Mes Projets</h1>
+        </div>
+
+        <section class="section-projets">
+            <div class="conteneur">
+
+                <h2 class="titre-section">Réalisations</h2>
+                <p class="sous-titre-section">
+                    Mes projets personnels et académiques
+                </p>
+
+                <div class="grille-projets">
+
+                    <!-- Projet 1 : Portfolio (ce site) -->
+                    <div class="carte-projet">
+                        <div class="projet-image" style="background: #1e40af;">
+                            💼
+                        </div>
+                        <div class="projet-corps">
+                            <h3>Portfolio Personnel</h3>
+                            <p>
+                                Ce site web que vous consultez. Développé en HTML, CSS
+                                et JavaScript natif, sans framework. Entièrement responsive.
+                            </p>
+                            <div class="projet-tags">
+                                <span class="badge">HTML</span>
+                                <span class="badge">CSS</span>
+                                <span class="badge">JavaScript</span>
+                            </div>
+                            <a href="../index.html" class="projet-lien bouton bouton-secondaire">
+                                Voir le site
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Projet 2 : Anatomie Interactive (PROJET SANTÉ) -->
+                    <div class="carte-projet">
+                        <div class="projet-image" style="background: #065f46;">
+                            🫀
+                        </div>
+                        <div class="projet-corps">
+                            <h3>Anatomie Interactive ✚</h3>
+                            <p>
+                                Application éducative de santé : explorez le corps humain
+                                en cliquant sur les organes. Connexion requise pour y accéder.
+                            </p>
+                            <div class="projet-tags">
+                                <span class="badge badge-sante">Projet Santé</span>
+                                <span class="badge">HTML</span>
+                                <span class="badge">JavaScript</span>
+                            </div>
+                            <a href="portfolio.html" class="projet-lien bouton bouton-principal">
+                                Accéder au projet
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Projet 3 : Ajoutez votre propre projet -->
+                    <div class="carte-projet">
+                        <div class="projet-image" style="background: #7c3aed;">
+                            📊
+                        </div>
+                        <div class="projet-corps">
+                            <h3>[Votre Projet]</h3>
+                            <p>
+                                [Description de votre projet personnel ou académique.
+                                Expliquez ce qu'il fait, pourquoi vous l'avez créé.]
+                            </p>
+                            <div class="projet-tags">
+                                <span class="badge">[Tech 1]</span>
+                                <span class="badge">[Tech 2]</span>
+                            </div>
+                            <a href="#" class="projet-lien bouton bouton-secondaire">
+                                GitHub
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="conteneur">
+            <div class="footer-liens">
+                <a href="#">LinkedIn</a>
+                <a href="#">GitHub</a>
+                <a href="contact.html">Email</a>
+            </div>
+            <p>&copy; 2025 AL HARIANI — Portfolio étudiant</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

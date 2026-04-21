@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anatomie Interactive — Projet Santé</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* ================================================
+           STYLES : Page Anatomie Interactive
+           ================================================ */
+
+        /* ---- ÉCRAN DE CONNEXION ---- */
+        .ecran-connexion {
+            min-height     : 100vh;
+            display        : flex;
+            align-items    : center;
+            justify-content: center;
+            padding        : 20px;
+        }
+
+        .boite-connexion {
+            background   : var(--var-couleur-blanc);
+            border       : 1px solid var(--var-couleur-bordure);
+            border-radius: var(--var-rayon-bord);
+            padding      : 40px;
+            width        : 100%;
+            max-width    : 420px;
+            box-shadow   : 0 4px 20px rgba(0,0,0,0.1);
+            text-align   : center;
+        }
+
+        .boite-connexion h2 {
+            font-size    : 1.5rem;
+            margin-bottom: 5px;
+            color        : var(--var-couleur-principale);
+        }
+
+        .boite-connexion .sous-titre {
+            color        : var(--var-couleur-texte-gris);
+            font-size    : 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        /* Onglets Connexion / Inscription */
+        .onglets {
+            display      : flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--var-couleur-bordure);
+        }
+
+        .onglet-btn {
+            flex      : 1;
+            padding   : 10px;
+            background: none;
+            border    : none;
+            cursor    : pointer;
+            font-size : 0.95rem;
+            font-weight: 600;
+            color     : var(--var-couleur-texte-gris);
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+        }
+
+        .onglet-btn.actif {
+            color       : var(--var-couleur-principale);
+            border-bottom-color: var(--var-couleur-principale);
+        }
+
+        /* Formulaire caché par défaut */
+        .formulaire-auth {
+            display : none;
+            text-align: left;
+        }
+        .formulaire-auth.actif {
+            display: block;
+        }
+
+        .message-auth {
+            padding      : 10px 15px;
+            border-radius: var(--var-rayon-bord);
+            font-size    : 0.88rem;
+            margin-bottom: 15px;
+            display      : none;
+        }
+        .message-auth.erreur {
+            background: #fef2f2;
+            color     : var(--var-couleur-erreur);
+            border    : 1px solid #fecaca;
+            display   : block;
+        }
+        .message-auth.succes {
+            background: #f0fdf4;
+            color     : var(--var-couleur-succes);
+            border    : 1px solid #bbf7d0;
+            display   : block;
+        }
+
+        /* Indice compte démo */
+        .indice-demo {
+            margin-top   : 20px;
+            padding      : 10px;
+            background   : #eff6ff;
+            border-radius: var(--var-rayon-bord);
+            font-size    : 0.82rem;
+            color        : #1d4ed8;
+        }
+
+
+        /* ---- APPLICATION ANATOMIE ---- */
+        .application {
+            display: none; /* Caché jusqu'à la connexion */
+        }
+        .application.visible {
+            display: block;
+        }
+
+        /* Barre utilisateur */
+        .barre-utilisateur {
+            background : var(--var-couleur-principale);
+            color      : var(--var-couleur-blanc);
+            padding    : 12px 20px;
+            display    : flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .barre-utilisateur span {
+            font-size: 0.9rem;
+        }
+
+        .bouton-deconnexion {
+            background   : rgba(255,255,255,0.2);
+            color        : white;
+            border       : 1px solid rgba(255,255,255,0.4);
+            padding      : 6px 14px;
+            border-radius: var(--var-rayon-bord);
+            cursor       : pointer;
+            font-size    : 0.85rem;
+        }
+        .bouton-deconnexion:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Layout principal : SVG + panneau d'infos */
+        .layout-anatomie {
+            display: flex;
+            gap    : 30px;
+            padding: 30px 20px;
+        }
+
+        /* Colonne gauche : SVG */
+        .colonne-schema {
+            flex      : 1;
+            text-align: center;
+        }
+
+        .colonne-schema h3 {
+            margin-bottom: 10px;
+            color        : var(--var-couleur-principale);
+        }
+
+        .colonne-schema p {
+            font-size    : 0.85rem;
+            color        : var(--var-couleur-texte-gris);
+            margin-bottom: 20px;
+        }
+
+        /* Boutons de sélection d'organe */
+        .boutons-organes {
+            display  : flex;
+            flex-wrap: wrap;
+            gap      : 8px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .bouton-organe {
+            padding      : 8px 16px;
+            border       : 2px solid var(--var-couleur-bordure);
+            border-radius: 20px;
+            background   : var(--var-couleur-blanc);
+            cursor       : pointer;
+            font-size    : 0.85rem;
+            font-family  : var(--var-police);
+            transition   : all 0.2s;
+        }
+        .bouton-organe:hover {
+            border-color: var(--var-couleur-principale);
+            color       : var(--var-couleur-principale);
+        }
+        .bouton-organe.selectionne {
+            background  : var(--var-couleur-principale);
+            color       : white;
+            border-color: var(--var-couleur-principale);
+        }
+
+        /* Colonne droite : infos de l'organe */
+        .colonne-infos {
+            width: 320px;
+            flex-shrink: 0;
+        }
+
+        /* Message par défaut avant sélection */
+        .message-selection {
+            background   : var(--var-couleur-blanc);
+            border       : 1px solid var(--var-couleur-bordure);
+            border-radius: var(--var-rayon-bord);
+            padding      : 30px;
+            text-align   : center;
+            color        : var(--var-couleur-texte-gris);
+        }
+
+        .message-selection .grande-icone {
+            font-size    : 3rem;
+            display      : block;
+            margin-bottom: 10px;
+        }
+
+        /* Carte d'information d'un organe */
+        .carte-organe {
+            background   : var(--var-couleur-blanc);
+            border       : 1px solid var(--var-couleur-bordure);
+            border-radius: var(--var-rayon-bord);
+            padding      : 25px;
+            display      : none; /* Affiché par JS */
+        }
+        .carte-organe.visible {
+            display: block;
+        }
+
+        .organe-entete {
+            display      : flex;
+            align-items  : center;
+            gap          : 12px;
+            margin-bottom: 20px;
+        }
+
+        .organe-emoji {
+            font-size: 2.5rem;
+        }
+
+        .organe-entete h3 {
+            margin-bottom: 3px;
+            color        : var(--var-couleur-principale);
+        }
+
+        .organe-entete .systeme {
+            font-size: 0.82rem;
+            color    : var(--var-couleur-texte-gris);
+        }
+
+        .info-bloc {
+            margin-bottom: 15px;
+        }
+
+        .info-bloc h4 {
+            font-size    : 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color        : var(--var-couleur-texte-gris);
+            margin-bottom: 5px;
+        }
+
+        .info-bloc p {
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        /* Tags de pathologies */
+        .pathologies {
+            display  : flex;
+            flex-wrap: wrap;
+            gap      : 5px;
+            margin-top: 5px;
+        }
+
+        .tag-pathologie {
+            background   : #fef2f2;
+            color        : #b91c1c;
+            border       : 1px solid #fecaca;
+            padding      : 2px 10px;
+            border-radius: 20px;
+            font-size    : 0.78rem;
+        }
+
+        /* Barre de progression */
+        .progression {
+            background   : var(--var-couleur-blanc);
+            border       : 1px solid var(--var-couleur-bordure);
+            border-radius: var(--var-rayon-bord);
+            padding      : 15px 20px;
+            margin-bottom: 15px;
+        }
+
+        .progression p {
+            font-size    : 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .barre-progression-piste {
+            background   : var(--var-couleur-bordure);
+            border-radius: 5px;
+            height       : 8px;
+        }
+
+        .barre-progression-fill {
+            background   : var(--var-couleur-succes);
+            border-radius: 5px;
+            height       : 8px;
+            transition   : width 0.4s;
+        }
+
+        @media (max-width: 700px) {
+            .layout-anatomie {
+                flex-direction: column;
+            }
+            .colonne-infos {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="conteneur nav-contenu">
+            <a href="../index.html" class="nav-logo">AL HARIANI</a>
+            <nav>
+                <ul class="nav-liens">
+                    <li><a href="../index.html">Accueil</a></li>
+                    <li><a href="apropos.html">À Propos</a></li>
+                    <li><a href="projets.html">Projets</a></li>
+                    <li><a href="experience.html">Expérience</a></li>
+                    <li><a href="formation.html">Formation</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="nav-burger">&#9776;</button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ================================================
+             ÉCRAN DE CONNEXION
+             Visible par défaut, caché après connexion
+             ================================================ -->
+        <div class="ecran-connexion" id="ecran-connexion">
+            <div class="boite-connexion">
+
+                <div style="font-size: 3rem; margin-bottom: 10px;">🫀</div>
+                <h2>Anatomie Interactive</h2>
+                <p class="sous-titre">Connectez-vous pour accéder au projet santé</p>
+
+                <!-- Onglets -->
+                <div class="onglets">
+                    <button class="onglet-btn actif" data-cible="connexion">
+                        Se connecter
+                    </button>
+                    <button class="onglet-btn" data-cible="inscription">
+                        Créer un compte
+                    </button>
+                </div>
+
+                <!-- Message erreur / succès -->
+                <div class="message-auth" id="message-auth"></div>
+
+                <!-- Formulaire CONNEXION -->
+                <form class="formulaire-auth actif" id="formulaire-connexion">
+                    <div class="groupe-champ">
+                        <label for="connexion-email">Email</label>
+                        <input type="email" id="connexion-email" placeholder="alharianimohamed@gmail.com">
+                    </div>
+                    <div class="groupe-champ">
+                        <label for="connexion-mdp">Mot de passe</label>
+                        <input type="password" id="connexion-mdp" placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="bouton bouton-principal" style="width:100%;">
+                        Se connecter
+                    </button>
+                </form>
+
+                <!-- Formulaire INSCRIPTION -->
+                <form class="formulaire-auth" id="formulaire-inscription">
+                    <div class="groupe-champ">
+                        <label for="inscription-nom">Nom complet</label>
+                        <input type="text" id="inscription-nom" placeholder="Prénom Nom">
+                    </div>
+                    <div class="groupe-champ">
+                        <label for="inscription-email">Email</label>
+                        <input type="email" id="inscription-email" placeholder="alharianimohamed@gmail.com">
+                    </div>
+                    <div class="groupe-champ">
+                        <label for="inscription-mdp">Mot de passe (min. 6 caractères)</label>
+                        <input type="password" id="inscription-mdp" placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="bouton bouton-principal" style="width:100%;">
+                        Créer mon compte
+                    </button>
+                </form>
+
+                <!-- Indice pour tester sans créer de compte -->
+                <div class="indice-demo">
+                    💡 Compte de démonstration :<br>
+                    <strong>Email :</strong> demo@sante.fr &nbsp;
+                    <strong>Mot de passe :</strong> demo123
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- ================================================
+             APPLICATION (cachée jusqu'à la connexion)
+             ================================================ -->
+        <div class="application" id="application">
+
+            <!-- Barre utilisateur -->
+            <div class="barre-utilisateur">
+                <span>🫀 Anatomie Interactive &nbsp;|&nbsp; Connecté : <strong id="nom-utilisateur"></strong></span>
+                <button class="bouton-deconnexion" id="btn-deconnexion">
+                    Se déconnecter
+                </button>
+            </div>
+
+            <div class="conteneur">
+                <div class="layout-anatomie">
+
+                    <!-- Colonne gauche : schéma + boutons -->
+                    <div class="colonne-schema">
+                        <h3>Corps Humain</h3>
+                        <p>Cliquez sur un organe pour afficher ses informations</p>
+
+                        <!--
+                            SVG SIMPLIFIÉ DU CORPS HUMAIN
+                            Chaque groupe <g> représente un organe.
+                            data-organe = identifiant utilisé par JavaScript.
+                            On utilise des formes simples (ellipse, rect) pour
+                            représenter schématiquement chaque organe.
+                        -->
+                        <svg viewBox="0 0 200 400"
+                             style="width:100%; max-width:250px;"
+                             xmlns="http://www.w3.org/2000/svg">
+
+                            <!-- Silhouette du corps (dessin de fond) -->
+                            <!-- Tête -->
+                            <ellipse cx="100" cy="38" rx="28" ry="32"
+                                     fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+                            <!-- Cou -->
+                            <rect x="88" y="68" width="24" height="18" rx="4"
+                                  fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+                            <!-- Torse -->
+                            <rect x="58" y="84" width="84" height="120" rx="10"
+                                  fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+                            <!-- Abdomen -->
+                            <rect x="63" y="202" width="74" height="75" rx="8"
+                                  fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+                            <!-- Bras gauche -->
+                            <rect x="22" y="86" width="32" height="100" rx="12"
+                                  fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+                            <!-- Bras droit -->
+                            <rect x="146" y="86" width="32" height="100" rx="12"
+                                  fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+                            <!-- Jambe gauche -->
+                            <rect x="65" y="275" width="30" height="115" rx="10"
+                                  fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+                            <!-- Jambe droite -->
+                            <rect x="105" y="275" width="30" height="115" rx="10"
+                                  fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+
+                            <!-- ORGANES CLIQUABLES -->
+                            <!-- Chaque <g> a un curseur pointer et un data-organe -->
+
+                            <!-- Cerveau -->
+                            <g class="zone-organe" data-organe="cerveau"
+                               style="cursor:pointer;">
+                                <ellipse cx="100" cy="34" rx="20" ry="16"
+                                         fill="#c4b5fd" fill-opacity="0.7"
+                                         stroke="#7c3aed" stroke-width="2"/>
+                                <text x="100" y="38" text-anchor="middle"
+                                      font-size="11">🧠</text>
+                            </g>
+
+                            <!-- Cœur -->
+                            <g class="zone-organe" data-organe="coeur"
+                               style="cursor:pointer;">
+                                <ellipse cx="87" cy="118" rx="16" ry="16"
+                                         fill="#fca5a5" fill-opacity="0.7"
+                                         stroke="#dc2626" stroke-width="2"/>
+                                <text x="87" y="122" text-anchor="middle"
+                                      font-size="11">❤️</text>
+                            </g>
+
+                            <!-- Poumons -->
+                            <g class="zone-organe" data-organe="poumons"
+                               style="cursor:pointer;">
+                                <ellipse cx="113" cy="115" rx="20" ry="22"
+                                         fill="#93c5fd" fill-opacity="0.7"
+                                         stroke="#2563eb" stroke-width="2"/>
+                                <text x="113" y="119" text-anchor="middle"
+                                      font-size="11">🫁</text>
+                            </g>
+
+                            <!-- Estomac -->
+                            <g class="zone-organe" data-organe="estomac"
+                               style="cursor:pointer;">
+                                <ellipse cx="90" cy="178" rx="17" ry="14"
+                                         fill="#fde68a" fill-opacity="0.7"
+                                         stroke="#d97706" stroke-width="2"/>
+                                <text x="90" y="183" text-anchor="middle"
+                                      font-size="10">🟡</text>
+                            </g>
+
+                            <!-- Foie -->
+                            <g class="zone-organe" data-organe="foie"
+                               style="cursor:pointer;">
+                                <ellipse cx="115" cy="170" rx="15" ry="11"
+                                         fill="#6ee7b7" fill-opacity="0.7"
+                                         stroke="#059669" stroke-width="2"/>
+                                <text x="115" y="175" text-anchor="middle"
+                                      font-size="10">🟤</text>
+                            </g>
+
+                            <!-- Reins -->
+                            <g class="zone-organe" data-organe="reins"
+                               style="cursor:pointer;">
+                                <ellipse cx="100" cy="225" rx="19" ry="11"
+                                         fill="#f9a8d4" fill-opacity="0.7"
+                                         stroke="#db2777" stroke-width="2"/>
+                                <text x="100" y="230" text-anchor="middle"
+                                      font-size="10">🫘</text>
+                            </g>
+
+                            <!-- Petits labels -->
+                            <text x="100" y="56" text-anchor="middle"
+                                  font-size="7" fill="#7c3aed">Cerveau</text>
+                            <text x="74" y="138" text-anchor="middle"
+                                  font-size="7" fill="#dc2626">Cœur</text>
+                            <text x="120" y="141" text-anchor="middle"
+                                  font-size="7" fill="#2563eb">Poumons</text>
+                            <text x="84" y="198" text-anchor="middle"
+                                  font-size="7" fill="#d97706">Estomac</text>
+                            <text x="118" y="187" text-anchor="middle"
+                                  font-size="7" fill="#059669">Foie</text>
+                            <text x="100" y="244" text-anchor="middle"
+                                  font-size="7" fill="#db2777">Reins</text>
+                        </svg>
+
+                        <!-- Boutons alternatifs (plus facile sur mobile) -->
+                        <div class="boutons-organes">
+                            <button class="bouton-organe" data-organe="cerveau">🧠 Cerveau</button>
+                            <button class="bouton-organe" data-organe="coeur">❤️ Cœur</button>
+                            <button class="bouton-organe" data-organe="poumons">🫁 Poumons</button>
+                            <button class="bouton-organe" data-organe="estomac">Estomac</button>
+                            <button class="bouton-organe" data-organe="foie">Foie</button>
+                            <button class="bouton-organe" data-organe="reins">🫘 Reins</button>
+                        </div>
+                    </div>
+
+                    <!-- Colonne droite : infos de l'organe sélectionné -->
+                    <div class="colonne-infos">
+
+                        <!-- Barre de progression -->
+                        <div class="progression">
+                            <p id="texte-progression">Organes consultés : 0 / 6</p>
+                            <div class="barre-progression-piste">
+                                <div class="barre-progression-fill"
+                                     id="barre-progression"
+                                     style="width: 0%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Message par défaut -->
+                        <div class="message-selection" id="message-selection">
+                            <span class="grande-icone">👆</span>
+                            <p>Cliquez sur un organe dans le schéma pour voir ses informations médicales.</p>
+                        </div>
+
+                        <!-- Carte d'information (remplie par JS) -->
+                        <div class="carte-organe" id="carte-organe">
+                            <div class="organe-entete">
+                                <span class="organe-emoji" id="organe-emoji"></span>
+                                <div>
+                                    <h3 id="organe-nom"></h3>
+                                    <span class="systeme" id="organe-systeme"></span>
+                                </div>
+                            </div>
+
+                            <div class="info-bloc">
+                                <h4>Description</h4>
+                                <p id="organe-description"></p>
+                            </div>
+
+                            <div class="info-bloc">
+                                <h4>Fonction principale</h4>
+                                <p id="organe-fonction"></p>
+                            </div>
+
+                            <div class="info-bloc">
+                                <h4>Pathologies courantes</h4>
+                                <div class="pathologies" id="organe-pathologies"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="conteneur">
+            <div class="footer-liens">
+                <a href="#">LinkedIn</a>
+                <a href="#">GitHub</a>
+                <a href="contact.html">Email</a>
+            </div>
+            <p>&copy; 2025 AL HARIANI — Portfolio étudiant</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        /* ================================================
+           SCRIPT : Anatomie Interactive
+           ================================================ */
+
+        /* ------------------------------------------------
+           1. DONNÉES DES ORGANES
+           Un objet JavaScript qui contient toutes les
+           informations médicales pour chaque organe.
+           ------------------------------------------------ */
+        var varDonneesOrganes = {
+            cerveau: {
+                nom       : "Cerveau",
+                emoji     : "🧠",
+                systeme   : "Système nerveux central",
+                description: "Le cerveau est l'organe principal du système nerveux. Logé dans le crâne, il contrôle l'ensemble des fonctions du corps.",
+                fonction  : "Traiter les informations sensorielles, contrôler les mouvements, gérer la mémoire, les émotions et le langage.",
+                pathologies: ["AVC", "Épilepsie", "Alzheimer", "Migraine", "Méningite"]
+            },
+            coeur: {
+                nom       : "Cœur",
+                emoji     : "❤️",
+                systeme   : "Système cardiovasculaire",
+                description: "Muscle creux de 4 cavités (2 oreillettes + 2 ventricules), le cœur bat environ 70 fois par minute pour faire circuler le sang.",
+                fonction  : "Pomper le sang oxygéné vers les organes et renvoyer le sang vers les poumons pour le réoxygéner.",
+                pathologies: ["Infarctus", "Insuffisance cardiaque", "Arythmie", "Angine de poitrine"]
+            },
+            poumons: {
+                nom       : "Poumons",
+                emoji     : "🫁",
+                systeme   : "Système respiratoire",
+                description: "Organes pairs situés dans le thorax. Le droit a 3 lobes, le gauche 2. Ils filtrent environ 10 000 litres d'air par jour.",
+                fonction  : "Apporter l'oxygène au sang et éliminer le dioxyde de carbone (CO₂) : c'est l'hématose.",
+                pathologies: ["Pneumonie", "Asthme", "BPCO", "Cancer du poumon", "Embolie pulmonaire"]
+            },
+            estomac: {
+                nom       : "Estomac",
+                emoji     : "🟡",
+                systeme   : "Système digestif",
+                description: "Poche musculaire qui fait suite à l'œsophage. Il peut contenir environ 1,5 litre de nourriture.",
+                fonction  : "Digérer les aliments grâce à l'acide gastrique (pH très acide) et les transformer en une bouillie appelée chyme.",
+                pathologies: ["Gastrite", "Ulcère", "Reflux gastrique", "Cancer gastrique"]
+            },
+            foie: {
+                nom       : "Foie",
+                emoji     : "🟤",
+                systeme   : "Système digestif / Métabolisme",
+                description: "La plus grande glande du corps (environ 1,5 kg). Composé de cellules appelées hépatocytes.",
+                fonction  : "Produire la bile pour digérer les graisses, filtrer le sang, stocker le sucre (glycogène) et fabriquer des protéines.",
+                pathologies: ["Hépatite", "Cirrhose", "Stéatose (foie gras)", "Cancer du foie"]
+            },
+            reins: {
+                nom       : "Reins",
+                emoji     : "🫘",
+                systeme   : "Système urinaire",
+                description: "Organes pairs en forme de haricot. Chaque rein contient environ 1 million de filtres microscopiques (néphrons).",
+                fonction  : "Filtrer le sang, éliminer les déchets dans l'urine, réguler la pression artérielle et l'équilibre en eau.",
+                pathologies: ["Insuffisance rénale", "Calculs rénaux", "Pyélonéphrite", "Glomérulonéphrite"]
+            }
+        };
+
+        /* ------------------------------------------------
+           2. SYSTÈME D'AUTHENTIFICATION
+           On stocke les comptes dans localStorage
+           (la mémoire du navigateur, sans serveur).
+           ------------------------------------------------ */
+
+        // Compte de démonstration pré-enregistré
+        var varCompteDemo = { nom: "Utilisateur Demo", mdp: "demo123" };
+
+        // Utilisateur actuellement connecté
+        var varUtilisateurConnecte = null;
+
+        // Organes déjà consultés (pour la progression)
+        var varOrganesVus = [];
+
+        /* Vérifier si quelqu'un est déjà connecté au chargement */
+        function varVerifierConnexion() {
+            var varDonneesSauvegardees = localStorage.getItem('var_utilisateur');
+            if (varDonneesSauvegardees) {
+                varUtilisateurConnecte = JSON.parse(varDonneesSauvegardees);
+                varAfficherApplication();
+            }
+        }
+
+        /* Afficher l'application et cacher l'écran de connexion */
+        function varAfficherApplication() {
+            document.getElementById('ecran-connexion').style.display = 'none';
+            document.getElementById('application').classList.add('visible');
+            document.getElementById('nom-utilisateur').textContent = varUtilisateurConnecte.nom;
+        }
+
+        /* --- Gestion des onglets connexion/inscription --- */
+        var varBoutonsOnglets = document.querySelectorAll('.onglet-btn');
+
+        varBoutonsOnglets.forEach(function(varBtn) {
+            varBtn.addEventListener('click', function() {
+                var varCible = this.dataset.cible;
+
+                // Désactiver tous les onglets et formulaires
+                varBoutonsOnglets.forEach(function(b) { b.classList.remove('actif'); });
+                document.querySelectorAll('.formulaire-auth').forEach(function(f) {
+                    f.classList.remove('actif');
+                });
+
+                // Activer le bon onglet
+                this.classList.add('actif');
+                document.getElementById('formulaire-' + varCible).classList.add('actif');
+
+                // Cacher le message
+                varCacherMessageAuth();
+            });
+        });
+
+        /* --- Formulaire CONNEXION --- */
+        document.getElementById('formulaire-connexion').addEventListener('submit', function(varE) {
+            varE.preventDefault();
+
+            var varEmail = document.getElementById('connexion-email').value.trim();
+            var varMdp   = document.getElementById('connexion-mdp').value;
+
+            // Vérifier le compte de démonstration
+            if (varEmail === 'demo@sante.fr' && varMdp === varCompteDemo.mdp) {
+                varConnecterUtilisateur({ nom: varCompteDemo.nom, email: varEmail });
+                return;
+            }
+
+            // Vérifier les comptes créés (stockés dans localStorage)
+            var varComptes = JSON.parse(localStorage.getItem('var_comptes') || '{}');
+            if (varComptes[varEmail] && varComptes[varEmail].mdp === varMdp) {
+                varConnecterUtilisateur({ nom: varComptes[varEmail].nom, email: varEmail });
+            } else {
+                varAfficherMessageAuth('Email ou mot de passe incorrect.', 'erreur');
+            }
+        });
+
+        /* --- Formulaire INSCRIPTION --- */
+        document.getElementById('formulaire-inscription').addEventListener('submit', function(varE) {
+            varE.preventDefault();
+
+            var varNom   = document.getElementById('inscription-nom').value.trim();
+            var varEmail = document.getElementById('inscription-email').value.trim();
+            var varMdp   = document.getElementById('inscription-mdp').value;
+
+            if (!varNom || !varEmail || !varMdp) {
+                varAfficherMessageAuth('Veuillez remplir tous les champs.', 'erreur');
+                return;
+            }
+
+            if (varMdp.length < 6) {
+                varAfficherMessageAuth('Le mot de passe doit avoir au moins 6 caractères.', 'erreur');
+                return;
+            }
+
+            // Sauvegarder le nouveau compte
+            var varComptes = JSON.parse(localStorage.getItem('var_comptes') || '{}');
+
+            if (varComptes[varEmail]) {
+                varAfficherMessageAuth('Un compte existe déjà avec cet email.', 'erreur');
+                return;
+            }
+
+            varComptes[varEmail] = { nom: varNom, mdp: varMdp };
+            localStorage.setItem('var_comptes', JSON.stringify(varComptes));
+
+            varAfficherMessageAuth('Compte créé ! Vous pouvez maintenant vous connecter.', 'succes');
+        });
+
+        /* Connecte l'utilisateur et affiche l'app */
+        function varConnecterUtilisateur(varInfos) {
+            varUtilisateurConnecte = varInfos;
+            localStorage.setItem('var_utilisateur', JSON.stringify(varInfos));
+            varAfficherApplication();
+        }
+
+        /* --- Déconnexion --- */
+        document.getElementById('btn-deconnexion').addEventListener('click', function() {
+            localStorage.removeItem('var_utilisateur');
+            varUtilisateurConnecte = null;
+            varOrganesVus = [];
+            document.getElementById('application').classList.remove('visible');
+            document.getElementById('ecran-connexion').style.display = 'flex';
+        });
+
+        /* Fonctions pour les messages d'authentification */
+        function varAfficherMessageAuth(varTexte, varType) {
+            var varMsg = document.getElementById('message-auth');
+            varMsg.textContent  = varTexte;
+            varMsg.className    = 'message-auth ' + varType;
+        }
+        function varCacherMessageAuth() {
+            document.getElementById('message-auth').className = 'message-auth';
+        }
+
+
+        /* ------------------------------------------------
+           3. AFFICHAGE DES INFORMATIONS D'UN ORGANE
+           ------------------------------------------------ */
+        function varAfficherOrgane(varCleOrgane) {
+            var varData = varDonneesOrganes[varCleOrgane];
+            if (!varData) return;
+
+            // Remplir la carte d'info
+            document.getElementById('organe-emoji').textContent      = varData.emoji;
+            document.getElementById('organe-nom').textContent        = varData.nom;
+            document.getElementById('organe-systeme').textContent    = varData.systeme;
+            document.getElementById('organe-description').textContent = varData.description;
+            document.getElementById('organe-fonction').textContent   = varData.fonction;
+
+            // Pathologies : on crée un span pour chaque
+            var varConteneurPatho = document.getElementById('organe-pathologies');
+            varConteneurPatho.innerHTML = ''; // Vider le contenu précédent
+
+            varData.pathologies.forEach(function(varPatho) {
+                var varSpan = document.createElement('span');
+                varSpan.className   = 'tag-pathologie';
+                varSpan.textContent = varPatho;
+                varConteneurPatho.appendChild(varSpan);
+            });
+
+            // Afficher la carte, cacher le message par défaut
+            document.getElementById('message-selection').style.display = 'none';
+            document.getElementById('carte-organe').classList.add('visible');
+
+            // Mettre à jour la progression
+            if (!varOrganesVus.includes(varCleOrgane)) {
+                varOrganesVus.push(varCleOrgane);
+            }
+            varMettreAJourProgression();
+
+            // Mettre en surbrillance le bouton sélectionné
+            document.querySelectorAll('.bouton-organe').forEach(function(varBtn) {
+                varBtn.classList.toggle('selectionne', varBtn.dataset.organe === varCleOrgane);
+            });
+        }
+
+        /* Met à jour la barre de progression */
+        function varMettreAJourProgression() {
+            var varTotal    = Object.keys(varDonneesOrganes).length;
+            var varVus      = varOrganesVus.length;
+            var varPourcent = Math.round((varVus / varTotal) * 100);
+
+            document.getElementById('texte-progression').textContent =
+                'Organes consultés : ' + varVus + ' / ' + varTotal;
+            document.getElementById('barre-progression').style.width = varPourcent + '%';
+        }
+
+
+        /* ------------------------------------------------
+           4. ÉVÉNEMENTS (clics sur SVG et boutons)
+           ------------------------------------------------ */
+
+        /* Clics sur les zones SVG */
+        document.querySelectorAll('.zone-organe').forEach(function(varZone) {
+            varZone.addEventListener('click', function() {
+                varAfficherOrgane(this.dataset.organe);
+            });
+        });
+
+        /* Clics sur les boutons de légende */
+        document.querySelectorAll('.bouton-organe').forEach(function(varBtn) {
+            varBtn.addEventListener('click', function() {
+                varAfficherOrgane(this.dataset.organe);
+            });
+        });
+
+
+        /* ------------------------------------------------
+           5. INITIALISATION
+           On vérifie la connexion au chargement de la page
+           ------------------------------------------------ */
+        varVerifierConnexion();
+    </script>
+
+</body>
+</html>

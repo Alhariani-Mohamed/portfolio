@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<!--
+    DOCTYPE : Indique au navigateur qu'il s'agit d'une page HTML5.
+    C'est toujours la première ligne d'un fichier HTML.
+-->
+<html lang="fr">
+<!--
+    lang="fr" : Indique la langue de la page (utile pour
+    les lecteurs d'écran et le référencement).
+-->
+
+<head>
+    <!-- ================================================
+         HEAD : Informations invisibles sur la page
+         (non affichées à l'écran, mais importantes)
+         ================================================ -->
+
+    <!-- Encodage des caractères : permet d'afficher les accents (é, à, ç...) -->
+    <meta charset="UTF-8">
+
+    <!-- Responsive : adapte la page à la taille de l'écran (mobile, tablette...) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Description affichée dans les résultats Google -->
+    <meta name="description" content="Portfolio de Mohamed AL HARIANI, étudiant en informatique de santé.">
+
+    <!-- Titre affiché dans l'onglet du navigateur -->
+    <title>Accueil — Portfolio AL HARIANI</title>
+
+    <!-- Lien vers la feuille de style CSS commune -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Styles spécifiques à CETTE page seulement -->
+    <style>
+        /* ------------------------------------------------
+           SECTION HERO (présentation principale)
+           Grands blocs bleu + texte centré
+           ------------------------------------------------ */
+        .hero {
+            background : var(--var-couleur-principale);
+            color      : var(--var-couleur-blanc);
+            text-align : center;
+            padding    : 80px 20px;
+        }
+
+        .hero h1 {
+            font-size    : 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size    : 1.15rem;
+            margin-bottom: 30px;
+            opacity      : 0.9;
+            max-width    : 600px;
+            margin-left  : auto;
+            margin-right : auto;
+        }
+
+        /* Deux boutons côte à côte */
+        .hero-boutons {
+            display        : flex;
+            justify-content: center;
+            gap            : 15px;
+            flex-wrap      : wrap; /* Passent à la ligne sur mobile */
+        }
+
+        /* ------------------------------------------------
+           SECTION PRÉSENTATION RAPIDE
+           Trois blocs côte à côte (flex)
+           ------------------------------------------------ */
+        .section-presentation {
+            padding: 60px 20px;
+        }
+
+        /* Grille de 3 colonnes */
+        .grille-3 {
+            display              : grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 colonnes égales */
+            gap                  : 25px;
+            margin-top           : 40px;
+        }
+
+        /* Icône dans chaque carte */
+        .carte-icone {
+            font-size    : 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .carte h3 {
+            font-size    : 1.1rem;
+            margin-bottom: 8px;
+            color        : var(--var-couleur-principale);
+        }
+
+        .carte p {
+            font-size: 0.9rem;
+            color    : var(--var-couleur-texte-gris);
+        }
+
+        /* Sur mobile : une colonne */
+        @media (max-width: 700px) {
+            .grille-3 {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ================================================
+         HEADER : Barre de navigation (présent sur
+         TOUTES les pages du site)
+         ================================================ -->
+    <header>
+        <div class="conteneur nav-contenu">
+
+            <!-- Logo / Nom cliquable qui ramène à l'accueil -->
+            <a href="index.html" class="nav-logo">AL HARIANI</a>
+
+            <!-- Liste des liens de navigation -->
+            <nav>
+                <ul class="nav-liens">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="pages/apropos.html">À Propos</a></li>
+                    <li><a href="pages/projets.html">Projets</a></li>
+                    <li><a href="pages/experience.html">Expérience</a></li>
+                    <li><a href="pages/formation.html">Formation</a></li>
+                    <li><a href="pages/contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Bouton menu mobile (affiché seulement sur petit écran) -->
+            <button class="nav-burger">&#9776;</button>
+            <!--
+                &#9776; est le code HTML du caractère "≡" (hamburger)
+            -->
+
+        </div>
+    </header>
+
+
+    <!-- ================================================
+         MAIN : Contenu principal de la page
+         ================================================ -->
+    <main>
+
+        <!-- Section héro : grande bannière de présentation -->
+        <section class="hero">
+            <h1>Bonjour, je suis <strong>Mohamed</strong> 👋</h1>
+            <p>
+                Étudiant en informatique Biomédicale, passionné par
+l'analyse de données de santé et la bio-informatique.
+            </p>
+            <div class="hero-boutons">
+                <a href="pages/projets.html" class="bouton bouton-secondaire">
+                    Voir mes projets
+                </a>
+                <a href="pages/contact.html" class="bouton bouton-principal" style="background:white; color:#2563eb;">
+                    Me contacter
+                </a>
+            </div>
+        </section>
+
+        <!-- Section de présentation rapide en 3 blocs -->
+        <section class="section-presentation">
+            <div class="conteneur">
+
+                <h2 class="titre-section">Ce que je fais</h2>
+                <p class="sous-titre-section">
+                    Un aperçu rapide de mon profil
+                </p>
+
+                <div class="grille-3">
+
+                    <!-- Carte 1 -->
+                    <div class="carte">
+                        <div class="carte-icone">💻</div>
+                        <h3>Développement Web</h3>
+                        <p>
+                            Je crée des sites web en HTML, CSS et JavaScript.
+                            Ce portfolio en est un exemple concret !
+                        </p>
+                    </div>
+
+                    <!-- Carte 2 -->
+                    <div class="carte">
+                        <div class="carte-icone">🏥</div>
+                        <h3>Santé Numérique</h3>
+                        <p>
+                            Je m'intéresse aux logiciels médicaux, aux dossiers
+                            patients et aux applications de santé.
+                        </p>
+                    </div>
+
+                    <!-- Carte 3 -->
+                    <div class="carte">
+                        <div class="carte-icone">🎓</div>
+                        <h3>En formation</h3>
+                        <p>
+                            Actuellement étudiant à l'Université Sorbonne Paris Nord,
+                            à la recherche d'un stage ou d'une alternance.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ================================================
+         FOOTER : Pied de page (présent sur
+         TOUTES les pages du site)
+         ================================================ -->
+    <footer>
+        <div class="conteneur">
+
+            <!-- Liens réseaux sociaux -->
+            <div class="footer-liens">
+                <a href="#">LinkedIn</a>
+                <a href="#">GitHub</a>
+                <a href="pages/contact.html">Email</a>
+            </div>
+
+            <!-- Mention copyright -->
+            <p>&copy; 2025 AL HARIANI — Portfolio étudiant</p>
+            <p>Réalisé en HTML, CSS et JavaScript</p>
+
+        </div>
+    </footer>
+
+
+    <!-- Script JavaScript : placé en bas pour que la page charge d'abord -->
+    <script src="js/main.js"></script>
+
+</body>
+</html>

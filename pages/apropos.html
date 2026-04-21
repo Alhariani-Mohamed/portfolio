@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À Propos — Portfolio AL HARIANI</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* ------------------------------------------------
+           Styles spécifiques à la page "À Propos"
+           ------------------------------------------------ */
+
+        /* Bandeau bleu en haut de la page */
+        .bandeau-page {
+            background : var(--var-couleur-principale);
+            color      : var(--var-couleur-blanc);
+            text-align : center;
+            padding    : 50px 20px;
+        }
+
+        .bandeau-page h1 {
+            font-size: 2rem;
+        }
+
+        /* ---- SECTION PROFIL ---- */
+        .section-profil {
+            padding: 50px 20px;
+        }
+
+        /* Photo + texte côte à côte */
+        .profil-flex {
+            display    : flex;
+            gap        : 40px;
+            align-items: flex-start;
+        }
+
+        /* Photo de profil */
+        .profil-photo {
+            width        : 180px;
+            height       : 180px;
+            border-radius: 50%; /* Rond */
+            background   : var(--var-couleur-principale);
+            /* Texte centré dans le cercle bleu (remplacer par <img>) */
+            display      : flex;
+            align-items  : center;
+            justify-content: center;
+            font-size    : 4rem;
+            flex-shrink  : 0; /* Ne rétrécit pas */
+        }
+
+        .profil-texte h2 {
+            font-size    : 1.6rem;
+            margin-bottom: 5px;
+        }
+
+        .profil-texte .sous-titre {
+            color        : var(--var-couleur-texte-gris);
+            margin-bottom: 15px;
+        }
+
+        .profil-texte p {
+            margin-bottom: 15px;
+            line-height  : 1.7;
+        }
+
+        /* ---- SECTION COMPÉTENCES ---- */
+        .section-competences {
+            background: var(--var-couleur-blanc);
+            padding   : 50px 20px;
+        }
+
+        /* Grille 2 colonnes pour les compétences */
+        .grille-competences {
+            display              : grid;
+            grid-template-columns: 1fr 1fr;
+            gap                  : 30px;
+            margin-top           : 40px;
+        }
+
+        /* Barre de progression d'une compétence */
+        .competence-item {
+            margin-bottom: 18px;
+        }
+
+        .competence-nom {
+            display        : flex;
+            justify-content: space-between;
+            margin-bottom  : 6px;
+            font-weight    : 600;
+            font-size      : 0.9rem;
+        }
+
+        .competence-piste {
+            background   : var(--var-couleur-bordure);
+            border-radius: 5px;
+            height       : 10px;
+        }
+
+        /* La barre de remplissage - la largeur = le niveau */
+        .competence-remplissage {
+            background   : var(--var-couleur-principale);
+            border-radius: 5px;
+            height       : 10px;
+        }
+
+        /* Sur mobile : une seule colonne */
+        @media (max-width: 700px) {
+            .profil-flex {
+                flex-direction: column;
+                align-items   : center;
+                text-align    : center;
+            }
+            .grille-competences {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER (copié identique sur chaque page) -->
+    <header>
+        <div class="conteneur nav-contenu">
+            <a href="../index.html" class="nav-logo">AL HARIANI</a>
+            <nav>
+                <ul class="nav-liens">
+                    <li><a href="../index.html">Accueil</a></li>
+                    <li><a href="apropos.html">À Propos</a></li>
+                    <li><a href="projets.html">Projets</a></li>
+                    <li><a href="experience.html">Expérience</a></li>
+                    <li><a href="formation.html">Formation</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="nav-burger">&#9776;</button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Bandeau titre en haut -->
+        <div class="bandeau-page">
+            <h1>À Propos de moi</h1>
+        </div>
+
+        <!-- Section profil : photo + texte -->
+        <section class="section-profil">
+            <div class="conteneur">
+
+                <div class="profil-flex">
+
+                    <!-- Photo (remplacer le div par <img src="../images/photo.jpg" alt="Ma photo"> ) -->
+                    <div class="profil-photo">🧑</div>
+
+                    <div class="profil-texte">
+                        <h2>Mohamed AL HARIANI</h2>
+                        <p class="sous-titre">Étudiant en Informatique Biomédicale · Paris</p>
+
+                        <p>
+                            Bonjour ! Je suis étudiant en master informatique Biomédicale à l'Université Sorbonne Paris Nord.
+                            Passionné par l'informatique et le domaine médical, je souhaite
+                            contribuer à la transformation numérique du système de santé.
+                        </p>
+
+                        <p>
+                            Mes objectifs professionnels : rejoindre une équipe qui développe
+                            des outils numériques pour améliorer la prise en charge des patients
+                            ou faciliter le travail des professionnels de santé.
+                        </p>
+
+                        <p>
+                            En dehors des études, j'aime la lecture, le sport, la science-fiction
+                        </p>
+
+                        <!-- Badges de compétences transversales -->
+                        <div>
+                            <span class="badge">Travail en équipe</span>
+                            <span class="badge">Curiosité</span>
+                            <span class="badge">Organisation</span>
+                            <span class="badge">Autonomie</span>
+                        </div>
+
+                        <!-- Bouton télécharger CV -->
+                        <div style="margin-top: 20px;">
+                            <a href="../images/cv.pdf" download class="bouton bouton-principal">
+                                Télécharger mon CV
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section compétences avec barres de progression -->
+        <section class="section-competences">
+            <div class="conteneur">
+
+                <h2 class="titre-section">Mes Compétences</h2>
+                <p class="sous-titre-section">Niveau estimé de mes compétences techniques</p>
+
+                <div class="grille-competences">
+
+                    <!-- Colonne 1 : compétences techniques -->
+                    <div>
+                        <h3 style="margin-bottom: 20px; color: var(--var-couleur-texte-gris);">Techniques</h3>
+
+                        <div class="competence-item">
+                            <div class="competence-nom">
+                                <span>Python (pandas, NumPy)</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="competence-piste">
+                                <div class="competence-remplissage" style="width: 90%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="competence-item">
+                            <div class="competence-nom">
+                                <span>R / RStudio</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="competence-piste">
+                                <div class="competence-remplissage" style="width: 90%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="competence-item">
+                            <div class="competence-nom">
+                                <span>SQL</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="competence-piste">
+                                <div class="competence-remplissage" style="width: 80%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="competence-item">
+                            <div class="competence-nom">
+                                <span>Statistiques</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="competence-piste">
+                                <div class="competence-remplissage" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Colonne 2 : compétences santé / autres -->
+                    <div>
+                        <h3 style="margin-bottom: 20px; color: var(--var-couleur-texte-gris);">Santé & Autres</h3>
+
+                        <div class="competence-item">
+                            <div class="competence-nom">
+                                <span>Terminologies médicales</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="competence-piste">
+                                <div class="competence-remplissage" style="width: 80%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="competence-item">
+                            <div class="competence-nom">
+                                <span>Bioinformatique</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="competence-piste">
+                                <div class="competence-remplissage" style="width: 80%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="competence-item">
+                            <div class="competence-nom">
+                                <span>Laboratoire biomédical</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="competence-piste">
+                                <div class="competence-remplissage" style="width: 90%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="competence-item">
+                            <div class="competence-nom">
+                                <span>Anglais</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="competence-piste">
+                                <div class="competence-remplissage" style="width: 90%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER (copié identique sur chaque page) -->
+    <footer>
+        <div class="conteneur">
+            <div class="footer-liens">
+                <a href="#">LinkedIn</a>
+                <a href="#">GitHub</a>
+                <a href="contact.html">Email</a>
+            </div>
+            <p>&copy; 2025 AL HARIANI — Portfolio étudiant</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
